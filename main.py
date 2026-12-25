@@ -21,8 +21,10 @@ def validate(text):
         raise ValueError("entry must be a string")
     if not text.strip():
         raise ValueError("entry must not be empty")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
+    if "\n" in text or "\r" in text or "\t" in text:
+        raise ValueError("entry must be a single line without tabs")
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
     if len(text) > 200:
         raise ValueError(f"entry is {len(text)} chars, limit is 200")
     return True
